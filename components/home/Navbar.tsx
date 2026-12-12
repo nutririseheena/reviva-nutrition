@@ -126,7 +126,7 @@ export default function Navbar() {
 
             {/* Desktop CTA */}
             <Link
-              href="/contact"
+              href="/consult#consult-form"
               className="hidden md:inline-flex items-center rounded-full px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
               style={{ backgroundColor: "var(--reviva-gold)" }}
             >

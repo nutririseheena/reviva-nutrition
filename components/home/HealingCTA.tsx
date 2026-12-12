@@ -35,7 +35,7 @@ export default function HealingCTA() {
               backgroundColor: "var(--reviva-green)",
             }}
           >
-            Connect with us
+            LET’S TALK
             <ArrowRight size={18} />
           </Link>
         </motion.div>

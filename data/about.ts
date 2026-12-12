@@ -67,4 +67,5 @@ export const impactPhotos: ImpactPhoto[] = [
     url: "https://www.instagram.com/tv/CO-4GO1lSEQ/?igsh=MWtydTB2eTJ5eGZ5aQ==",
   },
   { src: "/images/about/impact7.png", alt: "Impact photo 7", url: "" },
+  { src: "/images/about/impact8.png", alt: "Impact photo 8", url: "" },
 ];
