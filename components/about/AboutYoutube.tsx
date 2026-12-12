@@ -82,17 +82,17 @@ export default function AboutYoutube() {
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
               <h2
                 className="reviva-display leading-tight text-[var(--reviva-warm-brown)]"
-                style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}
+                style={{ fontSize: "clamp(2.5rem, 4.75vw, 4rem)" }}
               >
                 Learn With Me
               </h2>
               <p
-                className="mt-3 leading-relaxed text-[var(--reviva-warm-brown)] whitespace-nowrap"
-                style={{ opacity: 0.65, fontSize: "1.05rem" }}
+                className="mt-3 leading-relaxed text-[var(--reviva-warm-brown)]"
+                style={{ opacity: 0.65, fontSize: "1.3125rem" }}
               >
                 {youtubeTopics.length} free videos on nutrition, lifestyle & root-cause health —
                 practical, evidence-based, rooted in Indian food culture.
@@ -102,7 +102,7 @@ export default function AboutYoutube() {
               href={siteConfig.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#ff0000] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:scale-105 hover:shadow-md sm:self-auto"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#ff0000] px-5 py-2.5 text-[17.5px] font-semibold text-white transition-all hover:scale-105 hover:shadow-md sm:self-auto"
             >
               <FaYoutube size={15} />
               Visit Channel
@@ -122,7 +122,7 @@ export default function AboutYoutube() {
               <div className="mb-5 flex items-center gap-4">
                 <span className="h-px w-8 shrink-0 bg-[var(--reviva-terracotta)]" />
                 <h3
-                  className="text-2xl font-bold sm:text-3xl"
+                  className="text-[30px] font-bold sm:text-[37.5px]"
                   style={{ color: "var(--reviva-green)", fontFamily: "var(--font-heading)" }}
                 >
                   {section}
@@ -135,7 +135,7 @@ export default function AboutYoutube() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex min-h-16 items-center gap-3 rounded-2xl border border-[rgba(47,107,45,0.16)] bg-white/60 px-4 py-3.5 text-sm font-medium text-[var(--reviva-warm-brown)] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--reviva-terracotta)] hover:bg-white hover:shadow-md"
+                    className="group flex min-h-16 items-center gap-3 rounded-2xl border border-[rgba(47,107,45,0.16)] bg-white/60 px-4 py-3.5 text-[17.5px] font-medium text-[var(--reviva-warm-brown)] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--reviva-terracotta)] hover:bg-white hover:shadow-md"
                   >
                     <FaYoutube
                       size={18}
@@ -157,17 +157,17 @@ export default function AboutYoutube() {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <p className="text-lg font-semibold text-[var(--reviva-warm-brown)]">
-              You watched the video👉 Ready to Take the Next Step Towards Better Health?
+            <p className="text-[22.5px] font-semibold text-[var(--reviva-warm-brown)]">
+              You watched the video, Ready to Take the Next Step Towards Better Health?
             </p>
-            <p className="mt-1 text-sm text-[var(--reviva-warm-brown)] opacity-65">
+            <p className="mt-1 text-[17.5px] text-[var(--reviva-warm-brown)] opacity-65">
               Book 1:1 consultation to identify what&apos;s holding your health back and create a
               practical roadmap toward lasting wellness
             </p>
           </div>
           <Link
             href="/consult#consult-form"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--reviva-green)] px-7 py-3.5 text-sm font-semibold text-[var(--reviva-cream)] transition-all hover:scale-105"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--reviva-green)] px-7 py-3.5 text-[17.5px] font-semibold text-[var(--reviva-cream)] transition-all hover:scale-105"
           >
             Book a Consultation
             <ArrowRight size={16} />
