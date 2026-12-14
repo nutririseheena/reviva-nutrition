@@ -44,7 +44,7 @@ export const navLinks: NavLink[] = [
     submenu: [
       { href: "/#home-healing-journey", label: "Your Healing Journey" },
       { href: "/#about-preview", label: "Meet Dt. Heena" },
-      { href: "/#three-pillars", label: "The Reviva Approach (Three Pillars)" },
+      { href: "/#three-pillars", label: "The Reviva Approach (3 Pillars)" },
       { href: "/#real-stories", label: "Client Success Stories" },
       { href: "/#myths-facts-preview", label: "Nutrition Myths & Facts" },
     ],
