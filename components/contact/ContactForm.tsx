@@ -6,15 +6,26 @@ import { CheckCircle2, Mail, Phone, MapPin, Send, AlertCircle } from "lucide-rea
 import { FaInstagram, FaLinkedinIn, FaYoutube, FaWhatsapp, FaFacebookF } from "react-icons/fa";
 import { siteConfig } from "@/data/site";
 
-type FormState = { name: string; email: string; subject: string; message: string };
+type FormState = { name: string; phone: string; email: string; message: string };
 type Errors = Partial<Record<keyof FormState, string>>;
 
 function validate(f: FormState): Errors {
   const e: Errors = {};
   if (!f.name.trim()) e.name = "Name is required";
-  if (!f.email.trim()) e.email = "Email is required";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Enter a valid email";
-  if (!f.subject.trim()) e.subject = "Subject is required";
+
+  const phoneDigits = f.phone.replace(/\D/g, "");
+  if (!f.phone.trim()) {
+    e.phone = "Phone number is required";
+  } else if (phoneDigits.length < 10) {
+    e.phone = "Please enter a valid 10-digit phone number";
+  }
+
+  if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) {
+    e.email = "Enter a valid email";
+  }
+
+  if (!f.message.trim()) e.message = "Please tell us how we can help you";
+
   return e;
 }
 
@@ -38,7 +49,7 @@ function SocialIcon({ href, label, icon }: { href: string; label: string; icon: 
 }
 
 export default function ContactForm() {
-  const [form, setForm] = useState<FormState>({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState<FormState>({ name: "", phone: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -76,7 +87,7 @@ export default function ContactForm() {
   }
 
   const inputCls = (field: keyof FormState) =>
-    `w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-all placeholder:opacity-40 bg-white/70 backdrop-blur-sm ${
+    `w-full rounded-2xl border px-4 py-3 text-[15.4px] outline-none transition-all placeholder:opacity-40 bg-white/70 backdrop-blur-sm ${
       errors[field]
         ? "border-red-400 focus:ring-2 focus:ring-red-200"
         : "border-[var(--reviva-blush-deep)] focus:border-[var(--reviva-terracotta)] focus:ring-2 focus:ring-[var(--reviva-terracotta)]/20"
@@ -164,7 +175,7 @@ export default function ContactForm() {
                   <button
                     onClick={() => {
                       setStatus("idle");
-                      setForm({ name: "", email: "", subject: "", message: "" });
+                      setForm({ name: "", phone: "", email: "", message: "" });
                     }}
                     className="mt-6 rounded-full px-7 py-2.5 text-sm font-semibold text-[var(--reviva-green-dark)] transition-all hover:scale-105 active:scale-95"
                     style={{
@@ -189,7 +200,7 @@ export default function ContactForm() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider"
+                      className="mb-1.5 block text-[13.2px] font-semibold uppercase tracking-wider"
                       style={{ color: "var(--reviva-warm-brown)", opacity: 0.65 }}
                     >
                       Your name <span style={{ color: "var(--reviva-terracotta)" }}>*</span>
@@ -211,14 +222,47 @@ export default function ContactForm() {
                     )}
                   </div>
 
+                  {/* Phone */}
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="mb-1.5 block text-[13.2px] font-semibold uppercase tracking-wider"
+                      style={{ color: "var(--reviva-warm-brown)", opacity: 0.65 }}
+                    >
+                      Phone number <span style={{ color: "var(--reviva-terracotta)" }}>*</span>
+                    </label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+91 98765 43210"
+                      className={inputCls("phone")}
+                      style={{ color: "var(--reviva-warm-brown)" }}
+                    />
+                    {errors.phone && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-500">
+                        <AlertCircle size={12} />
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
                   {/* Email */}
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider"
+                      className="mb-1.5 block text-[13.2px] font-semibold uppercase tracking-wider"
                       style={{ color: "var(--reviva-warm-brown)", opacity: 0.65 }}
                     >
-                      Your email <span style={{ color: "var(--reviva-terracotta)" }}>*</span>
+                      Your email{" "}
+                      <span
+                        className="normal-case tracking-normal font-normal text-[13.2px]"
+                        style={{ color: "var(--reviva-warm-brown)", opacity: 0.45 }}
+                      >
+                        (optional)
+                      </span>
                     </label>
                     <input
                       id="contact-email"
@@ -238,46 +282,15 @@ export default function ContactForm() {
                     )}
                   </div>
 
-                  {/* Subject */}
-                  <div>
-                    <label
-                      htmlFor="contact-subject"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider"
-                      style={{ color: "var(--reviva-warm-brown)", opacity: 0.65 }}
-                    >
-                      Subject <span style={{ color: "var(--reviva-terracotta)" }}>*</span>
-                    </label>
-                    <input
-                      id="contact-subject"
-                      name="subject"
-                      value={form.subject}
-                      onChange={handleChange}
-                      placeholder="What is this regarding?"
-                      className={inputCls("subject")}
-                      style={{ color: "var(--reviva-warm-brown)" }}
-                    />
-                    {errors.subject && (
-                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-500">
-                        <AlertCircle size={12} />
-                        {errors.subject}
-                      </p>
-                    )}
-                  </div>
-
                   {/* Message */}
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider"
+                      className="mb-1.5 block text-[13.2px] font-semibold uppercase tracking-wider"
                       style={{ color: "var(--reviva-warm-brown)", opacity: 0.65 }}
                     >
                       How Can We Help You?{" "}
-                      <span
-                        className="normal-case tracking-normal font-normal text-xs"
-                        style={{ color: "var(--reviva-warm-brown)", opacity: 0.45 }}
-                      >
-                        (optional)
-                      </span>
+                      <span style={{ color: "var(--reviva-terracotta)" }}>*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -289,6 +302,12 @@ export default function ContactForm() {
                       className={`${inputCls("message")} resize-none`}
                       style={{ color: "var(--reviva-warm-brown)" }}
                     />
+                    {errors.message && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-500">
+                        <AlertCircle size={12} />
+                        {errors.message}
+                      </p>
+                    )}
                   </div>
 
                   {/* Error banner */}
@@ -308,7 +327,7 @@ export default function ContactForm() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 rounded-full px-8 py-3.5 text-[15.4px] font-semibold text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
                     style={{
                       backgroundColor: "var(--reviva-terracotta)",
                       boxShadow: "0 4px 20px rgba(193,99,74,0.35)",
@@ -370,7 +389,7 @@ export default function ContactForm() {
                 className="mb-7 font-bold"
                 style={{
                   fontFamily: "var(--font-heading)",
-                  fontSize: "clamp(1.7rem, 2.8vw, 2.2rem)",
+                  fontSize: "clamp(1.955rem, 3.22vw, 2.53rem)",
                   color: "var(--reviva-dark-wine)",
                   lineHeight: 1.15,
                 }}
@@ -382,14 +401,14 @@ export default function ContactForm() {
                 {/* Phone */}
                 <div>
                   <p
-                    className="mb-1.5 text-xs font-semibold uppercase tracking-wider"
+                    className="mb-1.5 text-[13.8px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--reviva-warm-brown)", opacity: 0.55 }}
                   >
                     Phone
                   </p>
                   <a
                     href={`tel:${siteConfig.contact.phone}`}
-                    className="flex items-center gap-2.5 text-sm font-medium transition-opacity hover:opacity-75"
+                    className="flex items-center gap-2.5 text-[16.1px] font-medium transition-opacity hover:opacity-75"
                     style={{ color: "var(--reviva-terracotta)" }}
                   >
                     <Phone size={15} className="shrink-0" />
@@ -400,14 +419,14 @@ export default function ContactForm() {
                 {/* Email */}
                 <div>
                   <p
-                    className="mb-1.5 text-xs font-semibold uppercase tracking-wider"
+                    className="mb-1.5 text-[13.8px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--reviva-warm-brown)", opacity: 0.55 }}
                   >
                     Email
                   </p>
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="flex items-center gap-2.5 text-sm font-medium transition-opacity hover:opacity-75 break-all"
+                    className="flex items-center gap-2.5 text-[16.1px] font-medium transition-opacity hover:opacity-75 break-all"
                     style={{ color: "var(--reviva-terracotta)" }}
                   >
                     <Mail size={15} className="shrink-0" />
@@ -418,13 +437,13 @@ export default function ContactForm() {
                 {/* Location */}
                 <div>
                   <p
-                    className="mb-1.5 text-xs font-semibold uppercase tracking-wider"
+                    className="mb-1.5 text-[13.8px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--reviva-warm-brown)", opacity: 0.55 }}
                   >
                     Location
                   </p>
                   <div
-                    className="flex items-start gap-2.5 text-sm font-medium"
+                    className="flex items-start gap-2.5 text-[16.1px] font-medium"
                     style={{ color: "var(--reviva-terracotta)" }}
                   >
                     <MapPin
@@ -443,7 +462,7 @@ export default function ContactForm() {
               {/* Social */}
               <div>
                 <p
-                  className="mb-4 text-sm font-medium leading-snug"
+                  className="mb-4 text-[16.1px] font-medium leading-snug"
                   style={{ color: "var(--reviva-warm-brown)" }}
                 >
                   Follow Me{" "}

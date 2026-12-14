@@ -34,7 +34,7 @@ export default function Navbar() {
   // Close mobile menu on resize to desktop
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setMobileOpen(false);
         setExpandedMobile(null);
       }
@@ -77,17 +77,17 @@ export default function Navbar() {
                 height={60}
                 priority
                 style={{ height: "auto" }}
-                className={`transition-all duration-[350ms] ${scrolled ? "w-[95px] sm:w-[120px] lg:w-[140px]" : "w-[110px] sm:w-[140px] lg:w-[165px]"}`}
+                className={`transition-all duration-[350ms] ${scrolled ? "w-[105px] sm:w-[132px] lg:w-[154px]" : "w-[121px] sm:w-[154px] lg:w-[182px]"}`}
               />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navLinks.map((link) => (
-                <div key={link.href} className="group relative">
+                <div key={link.href} className="group relative shrink-0">
                   <Link
                     href={link.href}
-                    className="flex items-center gap-1 py-2 text-base font-medium text-slate-700 transition hover:text-[var(--reviva-green)]"
+                    className="font-nav flex items-center gap-1 whitespace-nowrap py-2 text-[0.919rem] font-bold uppercase tracking-wide text-slate-700 transition hover:text-[var(--reviva-green)]"
                   >
                     {link.label}
                     {link.submenu && (
@@ -104,14 +104,18 @@ export default function Navbar() {
                       <div className="absolute left-0 right-0 top-full h-3" />
                       <div className="invisible absolute left-1/2 top-[calc(100%+0.75rem)] z-50 w-72 -translate-x-1/2 translate-y-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         <div
-                          className="rounded-2xl border bg-white p-2 shadow-xl"
-                          style={{ borderColor: "rgba(47,107,45,0.12)" }}
+                          className="rounded-2xl border p-2 shadow-xl backdrop-blur-sm"
+                          style={{
+                            background:
+                              "linear-gradient(145deg, rgba(250,248,242,0.97) 0%, rgba(238,245,235,0.97) 55%, rgba(244,178,27,0.14) 100%)",
+                            borderColor: "rgba(47,107,45,0.22)",
+                          }}
                         >
                           {link.submenu.map((sub) => (
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-[#eef5eb] hover:text-[var(--reviva-green)]"
+                              className="font-nav block rounded-xl px-4 py-2.5 text-[0.788rem] font-bold uppercase tracking-wide text-slate-600 transition hover:bg-[#eef5eb] hover:text-[var(--reviva-green)]"
                             >
                               {sub.label}
                             </Link>
@@ -126,8 +130,8 @@ export default function Navbar() {
 
             {/* Desktop CTA */}
             <Link
-              href="/contact"
-              className="hidden md:inline-flex items-center rounded-full px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
+              href="/consult#consult-form"
+              className="hidden lg:inline-flex items-center whitespace-nowrap rounded-full px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
               style={{ backgroundColor: "var(--reviva-gold)" }}
             >
               Book Consultation
@@ -135,7 +139,7 @@ export default function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
-              className="md:hidden rounded-xl p-2 transition hover:bg-[#eef5eb]"
+              className="lg:hidden rounded-xl p-2 transition hover:bg-[#eef5eb]"
               onClick={() =>
                 setMobileOpen((prev) => {
                   if (prev) setExpandedMobile(null);
@@ -161,7 +165,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="overflow-hidden border-t border-[#2f6b2d]/10 bg-[var(--reviva-cream)] md:hidden"
+              className="overflow-hidden border-t border-[#2f6b2d]/10 bg-[var(--reviva-cream)] lg:hidden"
             >
               <nav className="flex flex-col gap-1 px-6 py-4">
                 {navLinks.map((link) => (
@@ -170,7 +174,7 @@ export default function Navbar() {
                       <Link
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className="flex-1 px-3 py-3 text-base font-medium text-slate-700 transition hover:text-[var(--reviva-green)]"
+                        className="font-nav flex-1 px-3 py-3 text-[0.919rem] font-bold uppercase tracking-wide text-slate-700 transition hover:text-[var(--reviva-green)]"
                       >
                         {link.label}
                       </Link>
@@ -209,7 +213,7 @@ export default function Navbar() {
                                 setMobileOpen(false);
                                 setExpandedMobile(null);
                               }}
-                              className="block rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-[#eef5eb] hover:text-[var(--reviva-green)]"
+                              className="font-nav block rounded-lg px-3 py-2.5 text-[0.788rem] font-bold uppercase tracking-wide text-slate-600 transition hover:bg-[#eef5eb] hover:text-[var(--reviva-green)]"
                             >
                               {sub.label}
                             </Link>

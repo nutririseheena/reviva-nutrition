@@ -42,11 +42,11 @@ export const navLinks: NavLink[] = [
     href: "/",
     label: "Home",
     submenu: [
-      { href: "/#home-healing-journey", label: "Healing Journey" },
-      { href: "/#about-preview", label: "About Heena" },
-      { href: "/#three-pillars", label: "Three Pillars" },
-      { href: "/#real-stories", label: "Success Stories" },
-      { href: "/#myths-facts-preview", label: "Myths & Facts" },
+      { href: "/#home-healing-journey", label: "Your Healing Journey" },
+      { href: "/#about-preview", label: "Meet Dt. Heena" },
+      { href: "/#three-pillars", label: "The Reviva Approach (Three Pillars)" },
+      { href: "/#real-stories", label: "Client Success Stories" },
+      { href: "/#myths-facts-preview", label: "Nutrition Myths & Facts" },
     ],
   },
   {
@@ -54,8 +54,8 @@ export const navLinks: NavLink[] = [
     label: "About",
     submenu: [
       { href: "/about#about-bio", label: "Meet Heena" },
-      { href: "/about#about-impact", label: "Creating Awareness" },
-      { href: "/about#learn-with-me", label: "Learn With Me" },
+      { href: "/about#about-impact", label: "Nutrition Awareness" },
+      { href: "/about#learn-with-me", label: "Nutrition Learning Hub" },
     ],
   },
   {
@@ -63,18 +63,18 @@ export const navLinks: NavLink[] = [
     label: "Consult",
     submenu: [
       { href: "/consult#healing-journey", label: "Your Personalized Healing Journey" },
-      { href: "/consult#how-it-works", label: "How The Treatment Program Works" },
-      { href: "/consult#consult-form", label: "Consultation Form" },
-      { href: "/consult#payment-section", label: "Payment Section" },
+      { href: "/consult#how-it-works", label: "How Our Program Works" },
+      { href: "/consult#consult-form", label: "Book Your Consultation" },
+      { href: "/consult#payment-section", label: "Consultation Plans & Fees" },
     ],
   },
   {
     href: "/testimonials",
     label: "Testimonials",
     submenu: [
-      { href: "/testimonials#testimonials-grid", label: "Success Stories" },
-      { href: "/testimonials#share-feedback", label: "Share Your Story" },
-      { href: "/testimonials#myths-facts", label: "Myths & Facts" },
+      { href: "/testimonials#testimonials-grid", label: "Client Success Stories" },
+      { href: "/testimonials#share-feedback", label: "Share Your Experience" },
+      { href: "/testimonials#myths-facts", label: "Nutrition Myths & Facts" },
     ],
   },
   { href: "/about#invite-form", label: "Invite Heena" },
