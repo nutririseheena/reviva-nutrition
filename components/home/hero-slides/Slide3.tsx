@@ -89,14 +89,14 @@ export default function Slide3() {
 
             <motion.p
               variants={item}
-              className="mt-5 max-w-lg text-xl font-semibold leading-snug text-slate-700"
+              className="mt-5 max-w-xl text-xl font-semibold leading-snug text-slate-700"
             >
               Personalized nutrition, from your home.
             </motion.p>
 
             <motion.p
               variants={item}
-              className="mt-3 max-w-md text-base leading-relaxed text-slate-500"
+              className="mt-3 max-w-xl text-base leading-relaxed text-slate-500"
             >
               Get personalized nutrition support, progress tracking, and lifestyle guidance wherever
               you are — all online.
