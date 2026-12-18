@@ -134,14 +134,14 @@ export default function Slide1() {
 
             <motion.p
               variants={item}
-              className="mt-5 max-w-lg text-base sm:text-lg leading-snug text-slate-700 hero-s1-desc"
+              className="mt-5 max-w-xl text-base sm:text-lg leading-snug text-slate-700 hero-s1-desc"
             >
               At Reviva Nutrition, Believe in the Power of Nutrition 🌱 Transform Your Health.
             </motion.p>
 
             <motion.p
               variants={item}
-              className="mt-3 max-w-md text-base leading-relaxed text-slate-500 hero-s1-tags"
+              className="mt-3 max-w-xl text-base leading-relaxed text-slate-500 hero-s1-tags"
             >
               Personalized Nutrition &bull; Sustainable Lifestyle Changes &bull; Long-Term Wellness
             </motion.p>
@@ -205,7 +205,7 @@ export default function Slide1() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: "easeOut" }}
           >
-            <div className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[420px] hero-s1-portrait">
+            <div className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[470px] hero-s1-portrait">
               {/* Glow behind portrait */}
               <div
                 className="absolute -inset-6 -z-10 rounded-[50px] blur-3xl"
