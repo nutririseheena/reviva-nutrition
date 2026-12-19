@@ -37,7 +37,7 @@ export default function Slide3() {
       />
 
       <div className="relative mx-auto max-w-7xl page-pad">
-        <div className="grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[52fr_48fr] lg:gap-12 lg:py-0 hero-slide-min-h">
+        <div className="grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[52fr_48fr] lg:gap-8 lg:py-0 hero-slide-min-h">
           {/* Left: Text */}
           <motion.div variants={leftVariants} initial="hidden" animate="show" className="min-w-0">
             <motion.div
