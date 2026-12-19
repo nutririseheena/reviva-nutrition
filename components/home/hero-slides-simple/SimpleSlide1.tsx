@@ -75,7 +75,7 @@ export default function SimpleSlide1() {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid min-h-[560px] items-center gap-8 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[640px] lg:grid-cols-[55fr_45fr] lg:gap-10 lg:py-0 xl:min-h-[680px]">
+        <div className="grid min-h-[560px] items-center gap-8 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[min(640px,calc(100dvh-160px))] lg:grid-cols-[55fr_45fr] lg:gap-10 lg:py-0 xl:min-h-[min(680px,calc(100dvh-160px))]">
           {/* Left: Text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -177,7 +177,7 @@ export default function SimpleSlide1() {
                 style={{ backgroundColor: "rgba(47, 107, 45, 0.1)" }}
               />
               <div
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-[36px] shadow-2xl sm:h-[440px] sm:aspect-auto md:h-[500px] lg:h-[560px] xl:h-[600px]"
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[36px] shadow-2xl sm:h-[440px] sm:aspect-auto md:h-[500px] lg:h-[min(560px,calc(100dvh-260px))] xl:h-[min(600px,calc(100dvh-260px))]"
                 style={{
                   background:
                     "linear-gradient(165deg, #d6ebd2 0%, #9dbf98 40%, var(--reviva-green) 75%, var(--reviva-green-dark) 100%)",
