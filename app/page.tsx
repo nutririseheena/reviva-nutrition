@@ -1,4 +1,5 @@
 import Navbar from "@/components/home/Navbar";
+import HeroShowcase from "@/components/home/HeroShowcase";
 import HeroSlider from "@/components/home/HeroSlider";
 import TrustTicker from "@/components/home/TrustTicker";
 import ProcessCards from "@/components/home/ProcessCards";
@@ -14,6 +15,7 @@ export default function HomePage() {
     <>
       <Navbar />
       <main className="overflow-x-hidden">
+        <HeroShowcase />
         <HeroSlider />
         <TrustTicker />
         <ProcessCards />
