@@ -32,7 +32,7 @@ export default function SimpleSlide3() {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid min-h-[560px] items-center gap-8 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[min(640px,calc(100dvh-160px))] lg:grid-cols-[52fr_48fr] lg:gap-10 lg:py-0 xl:min-h-[min(680px,calc(100dvh-160px))]">
+        <div className="grid min-h-[560px] items-center gap-8 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[640px] lg:grid-cols-[52fr_48fr] lg:gap-10 lg:py-0 xl:min-h-[680px]">
           {/* Left: Text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

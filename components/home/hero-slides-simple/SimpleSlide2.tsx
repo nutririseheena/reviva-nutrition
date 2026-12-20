@@ -22,7 +22,7 @@ export default function SimpleSlide2() {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="flex min-h-[560px] flex-col justify-center gap-6 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[min(640px,calc(100dvh-160px))] lg:gap-7 lg:py-0 xl:min-h-[min(680px,calc(100dvh-160px))]">
+        <div className="flex min-h-[560px] flex-col justify-center gap-6 py-10 sm:min-h-[600px] sm:py-12 lg:min-h-[640px] lg:gap-7 lg:py-0 xl:min-h-[680px]">
           <div className="grid gap-6 sm:grid-cols-2">
             {/* Sunset card */}
             <motion.div
@@ -31,7 +31,7 @@ export default function SimpleSlide2() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="relative h-[360px] overflow-hidden rounded-[32px] sm:h-[420px] md:h-[460px] lg:h-[min(480px,calc(100dvh-260px))] xl:h-[min(520px,calc(100dvh-260px))]">
+              <div className="relative h-[360px] overflow-hidden rounded-[32px] sm:h-[420px] md:h-[460px] lg:h-[480px] xl:h-[520px]">
                 <Image
                   fill
                   priority
@@ -91,7 +91,7 @@ export default function SimpleSlide2() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <div className="relative h-[360px] overflow-hidden rounded-[32px] sm:h-[420px] md:h-[460px] lg:h-[min(480px,calc(100dvh-260px))] xl:h-[min(520px,calc(100dvh-260px))]">
+              <div className="relative h-[360px] overflow-hidden rounded-[32px] sm:h-[420px] md:h-[460px] lg:h-[480px] xl:h-[520px]">
                 <Image
                   fill
                   src="/images/hero/sunrise2.png"
