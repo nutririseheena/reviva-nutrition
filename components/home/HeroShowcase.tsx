@@ -4,25 +4,23 @@ import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import SimpleSlide1 from "./hero-slides-simple/SimpleSlide1";
-import SimpleSlide2 from "./hero-slides-simple/SimpleSlide2";
-import SimpleSlide3 from "./hero-slides-simple/SimpleSlide3";
+import Slide1 from "./hero-slides/Slide1";
+import Slide2 from "./hero-slides/Slide2";
+import Slide3 from "./hero-slides/Slide3";
 
-const slides = [SimpleSlide1, SimpleSlide2, SimpleSlide3];
+const slides = [Slide1, Slide2, Slide3];
 const slideDurations = [12000, 5500, 5500];
 
 /*
- * HeroShowcase — a second, parallel slider placed between the navbar and
- * the existing HeroSlider, carrying identical content (via the same
- * `@/data/hero` source) but built with a deliberately different
- * responsiveness strategy: plain, fixed-breakpoint Tailwind classes only.
- *
- * No clamp()/vw/dvh units, no custom globals.css classes, and critically
- * no CSS `zoom` — none of the viewport-dependent mechanisms the original
- * hero-slide-section/hero-s3-section classes use. This exists purely as an
- * isolated comparison: if the original slider's left/right gap is caused by
- * its viewport-height zoom system, this section (same content, no zoom)
- * should never show it.
+ * HeroShowcase — the homepage hero slider, carrying its content via the
+ * shared `@/data/hero` source. Built with a deliberately plain, fixed-
+ * breakpoint Tailwind responsiveness strategy only: no clamp()/vw/dvh
+ * units (aside from the explicit, height-only min() caps in the simple
+ * slides), no custom globals.css classes, and critically no CSS `zoom` —
+ * the mechanism that caused a left/right content gap in the previous hero
+ * slider (whose viewport-height zoom scaling shrank the content box's
+ * width while the section itself stayed full-bleed). This component
+ * replaced that slider after confirming the gap never reproduces here.
  *
  * The prev/next arrows are intentionally placed INSIDE the same max-w-7xl
  * container as the slide content (not pinned to the section/viewport edge),
@@ -94,11 +92,11 @@ export default function HeroShowcase() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Invisible frame matching each slide's own max-w-7xl content box.
+        {/* Invisible frame matching the slide's own max-w-7xl content box.
             The arrows are anchored to THIS frame's edges, not the section/
             viewport edge, so they always hug the actual content by
-            construction — the exact decoupling that causes the original
-            slider's gap can't happen here. */}
+            construction and can never develop the gap the old zoom-based
+            slider had. */}
         <div className="pointer-events-none absolute inset-0 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
           <button
             onClick={prevSlide}
