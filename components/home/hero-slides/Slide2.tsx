@@ -30,7 +30,7 @@ export default function Slide2() {
                 tablets like iPad Pro can be ~1032-1200px wide and would
                 otherwise get the ultrawide image cropped at its edges.
                 Mobile/tablet use a dedicated portrait crop whose container
-                is sized via aspect-[3/4] — matching slide2-image-potrait.png's
+                is sized via aspect-[3/4] — matching slide2-mobile.png's
                 pixel dimensions exactly — so object-cover shows the complete
                 picture with zero cropping and zero empty space. */}
             <motion.div
@@ -43,7 +43,7 @@ export default function Slide2() {
                 <Image
                   fill
                   priority
-                  src="/images/hero/slide2-image-potrait.png"
+                  src="/images/hero/slide2-mobile.png"
                   alt="Reviva Nutrition"
                   sizes="(max-width: 1279px) 100vw, 0px"
                   className="object-cover object-center xl:hidden"
@@ -51,7 +51,7 @@ export default function Slide2() {
                 <Image
                   fill
                   priority
-                  src="/images/hero/slide2-image-ultrawide.png"
+                  src="/images/hero/slide2-desktop.png"
                   alt="Reviva Nutrition"
                   sizes="(min-width: 1280px) 100vw, 0px"
                   className="hidden object-cover object-center xl:block"
