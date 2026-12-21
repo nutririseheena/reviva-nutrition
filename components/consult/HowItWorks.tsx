@@ -151,7 +151,7 @@ export default function HowItWorks() {
                 {/* Large number */}
                 <div className="flex items-start gap-6 md:flex-col md:items-center md:gap-4">
                   <span
-                    className="text-[4rem] sm:text-[6rem] leading-none font-bold select-none opacity-15"
+                    className="text-[4rem] sm:text-[6rem] leading-none font-bold select-none opacity-40"
                     style={{ fontFamily: "var(--font-heading)", color: stage.color }}
                   >
                     {stage.number}
