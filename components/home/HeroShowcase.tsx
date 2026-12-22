@@ -9,7 +9,7 @@ import Slide2 from "./hero-slides/Slide2";
 import Slide3 from "./hero-slides/Slide3";
 
 const slides = [Slide1, Slide2, Slide3];
-const slideDurations = [12000, 5500, 5500];
+const slideDurations = [15000, 10000, 10000];
 
 /*
  * HeroShowcase — the homepage hero slider, carrying its content via the
